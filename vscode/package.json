@@ -1,0 +1,184 @@
+{
+  "name": "jetleaf-dev-tools",
+  "displayName": "JetLeaf Dev Tools",
+  "description": "Seamless development experience for JetLeaf framework with hot reload, runtime scanning, and live debugging",
+  "version": "0.1.1",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other",
+    "Debuggers",
+    "Programming Languages"
+  ],
+  "keywords": [
+    "dart",
+    "jetleaf",
+    "framework",
+    "hot-reload",
+    "daemon",
+    "reflection"
+  ],
+  "publisher": "jetleaf",
+  "author": {
+    "name": "JetLeaf Contributors"
+  },
+  "license": "SEE LICENSE IN LICENSE",
+  "homepage": "https://jetleaf.hapnium.com",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/jetleaf/jetleaf.git"
+  },
+  "main": "./out/extension.js",
+  "activationEvents": [
+    "workspaceContains:pubspec.yaml",
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "jetleaf.runApp",
+        "title": "JetLeaf: Run Application",
+        "icon": "$(debug-start)"
+      },
+      {
+        "command": "jetleaf.stopApp",
+        "title": "JetLeaf: Stop Application",
+        "icon": "$(debug-stop)"
+      },
+      {
+        "command": "jetleaf.refreshApp",
+        "title": "JetLeaf: Refresh Runtime Metadata",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "jetleaf.hotReload",
+        "title": "JetLeaf: Hot Reload",
+        "icon": "$(debug-restart)"
+      },
+      {
+        "command": "jetleaf.showRuntimeInfo",
+        "title": "JetLeaf: Show Runtime Information",
+        "icon": "$(info)"
+      },
+      {
+        "command": "jetleaf.pause",
+        "title": "JetLeaf: Pause Application",
+        "icon": "$(debug-pause)"
+      },
+      {
+        "command": "jetleaf.toggleDaemonLogs",
+        "title": "JetLeaf: Toggle Daemon Logs",
+        "icon": "$(output)"
+      }
+    ],
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "jetleaf.runApp"
+        },
+        {
+          "command": "jetleaf.stopApp"
+        },
+        {
+          "command": "jetleaf.refreshApp"
+        },
+        {
+          "command": "jetleaf.hotReload"
+        },
+        {
+          "command": "jetleaf.showRuntimeInfo"
+        },
+        {
+          "command": "jetleaf.toggleDaemonLogs"
+        }
+      ]
+    },
+    "viewsContainers": {
+      "panel": [
+        {
+          "id": "jetleafPanel",
+          "title": "JetLeaf",
+          "icon": "media/jetleaf-icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "jetleafPanel": [
+        {
+          "id": "jetleaf.runtimeView",
+          "name": "JetLeaf Runtime"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "JetLeaf Dev Tools",
+      "properties": {
+        "jetleaf.enableDaemon": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable the JetLeaf background daemon for development"
+        },
+        "jetleaf.daemonPort": {
+          "type": "integer",
+          "default": 9876,
+          "description": "Port for the JetLeaf daemon to listen on"
+        },
+        "jetleaf.autoRefreshOnChange": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically refresh runtime metadata when files change"
+        },
+        "jetleaf.showDaemonLogs": {
+          "type": "boolean",
+          "default": false,
+          "description": "Show daemon process logs in the output channel"
+        },
+        "jetleaf.enableDaemonFallback": {
+          "type": "boolean",
+          "default": false,
+          "description": "Enable using a fallback daemon script when no workspace daemon script is found"
+        },
+        "jetleaf.daemonFallbackPath": {
+          "type": "string",
+          "default": "",
+          "description": "Absolute path to a fallback daemon script to run when workspace doesn't include one"
+        },
+        "jetleaf.excludePatterns": {
+          "type": "array",
+          "default": [
+            "**/.dart_tool/**",
+            "**/build/**",
+            "**/output/**",
+            "**/test/**",
+            "**/.git/**",
+            "**/node_modules/**"
+          ],
+          "description": "File patterns to exclude from file watching"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src --ext ts",
+    "test": "node ./out/test/runTest.js"
+  },
+  "devDependencies": {
+    "@types/glob": "^8.1.0",
+    "@types/mocha": "^10.0.6",
+    "@types/node": "^20.10.6",
+    "@types/vscode": "^1.85.0",
+    "@typescript-eslint/eslint-plugin": "^6.16.0",
+    "@typescript-eslint/parser": "^6.16.0",
+    "@vscode/test-electron": "^2.3.9",
+    "eslint": "^8.56.0",
+    "glob": "^10.3.10",
+    "mocha": "^10.2.0",
+    "typescript": "^5.3.3"
+  },
+  "dependencies": {}
+}
